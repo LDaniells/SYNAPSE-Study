@@ -1,0 +1,10 @@
+model {
+  for (i in 1:Nobs) {
+    y[i] ~ dnorm(mu[i], 1 / sigma^2)
+    mu[i] <- alpha + T[i] * theta
+  }
+
+  # Priors
+  alpha ~ dnorm(m.alpha, 1 / (nu.alpha^2))
+  theta ~ dnorm(m.nex, 1 / (nu.nex^2))
+}

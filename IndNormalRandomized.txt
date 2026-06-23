@@ -1,0 +1,13 @@
+model{
+
+for(i in 1:Nobs){
+  y[i] ~ dnorm(mu[i],1/sigma^2)
+  mu[i] <- alpha[Basket[i]]+T[i]*theta[Basket[i]]
+}
+
+for(k in 1:K){
+  alpha[k] ~ dnorm(m.alpha[k],(1/nu.alpha[k]^2))
+  theta[k] ~ dnorm(m.nex[k],(1/nu.nex[k]^2))
+}
+
+}
